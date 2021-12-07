@@ -9,6 +9,7 @@ on:
       - v*
     paths-ignore:
       - 'README.md'
+      - '.gitlab-ci.yml'
 
 jobs:
   check:
@@ -27,8 +28,8 @@ jobs:
       - uses: engineerd/configurator@v0.0.6
         with:
           name: "wasm-opt.exe"
-          url: "https://github.com/WebAssembly/binaryen/releases/download/version_101/binaryen-version_101-x86_64-windows.tar.gz"
-          pathInArchive: "binaryen-version_101/bin/wasm-opt.exe"
+          url: "https://github.com/WebAssembly/binaryen/releases/download/version_103/binaryen-version_103-x86_64-windows.tar.gz"
+          pathInArchive: "binaryen-/bin/wasm-opt.exe"
 
       - name: Checkout sources & submodules
         uses: actions/checkout@master
@@ -45,8 +46,8 @@ jobs:
           components: rust-src
           override: true
 
-      - name:                      Rust Cache
-        uses:                      Swatinem/rust-cache@v1.2.0
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v1.2.0
 
       - name: Build contract template on ${{ matrix.platform }}-${{ matrix.toolchain }}
         run: |
